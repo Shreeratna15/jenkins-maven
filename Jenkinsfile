@@ -11,15 +11,19 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'mvn clean package'
+		dir('jenkins-maven-demo1') {
+                   sh 'mvn clean package'
             }
         }
+   }
 
         stage('Test') {
             steps {
+		dir('jenkins-maven-demo1') }
                 sh 'mvn test'
             }
         }
+   }
 
         stage('Success') {
             steps {
